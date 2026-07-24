@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
+import "./ToDoList.css";
 
-export default function TODoList({ styles }) {
+export default function TODoList() {
   // Initial state
   let [todos, setTodos] = useState([
     {
@@ -111,69 +112,64 @@ export default function TODoList({ styles }) {
 
   return (
     <>
-      <div style={styles} className="list">
+      <div className="list">
         <h4>To Do List</h4>
+        <p className="subtitle">Stay organized and get things done</p>
 
-        <input
-          type="text"
-          placeholder="Add Task"
-          value={newTodo}
-          onChange={updateTodoValue}
-        />
+        <div className="input-row">
+          <input
+            type="text"
+            placeholder="Add Task"
+            value={newTodo}
+            onChange={updateTodoValue}
+            onKeyDown={(e) => e.key === "Enter" && addNewTask()}
+          />
+          <button className="btn-add" onClick={addNewTask}>
+            Add
+          </button>
+        </div>
 
-        <br />
-        <br />
+        <hr className="divider" />
 
-        <button onClick={addNewTask}>Add</button>
-
-        <hr />
-        <hr />
-
-        <h4>Tasks Todo</h4>
+        <h4 className="tasks-header">
+          Tasks Todo
+          {todos.length > 0 && (
+            <span className="task-count">{todos.length}</span>
+          )}
+        </h4>
 
         <ul>
           {todos.map((todo) => (
             <li key={todo.id}>
-              <span
-                style={{
-                  textDecoration: todo.done ? "line-through" : "none",
-                }}
-              >
+              <span className={`task-text ${todo.done ? "done" : ""}`}>
                 {todo.task}
               </span>
-
-              &nbsp;&nbsp;
-
-              <button onClick={() => deleteTodo(todo.id)}>
-                Delete
-              </button>
-
-              &nbsp;&nbsp;
-
-              <button onClick={() => upperCaseOne(todo.id)}>
-                Upper Case One
-              </button>
-
-              &nbsp;&nbsp;
-
-              <button onClick={() => doneOne(todo.id)}>
-                Done One
-              </button>
+              <div className="btn-group">
+                <button className="btn-delete" onClick={() => deleteTodo(todo.id)}>
+                  Delete
+                </button>
+                <button className="btn-upper-one" onClick={() => upperCaseOne(todo.id)}>
+                  Upper
+                </button>
+                <button className="btn-done-one" onClick={() => doneOne(todo.id)}>
+                  Done
+                </button>
+              </div>
             </li>
           ))}
+          {todos.length === 0 && (
+            <li className="empty-state">No tasks yet. Add one above!</li>
+          )}
         </ul>
 
-        <br />
-
-        <button onClick={upperCaseAll}>
-          Upper Case All
-        </button>
-
-        &nbsp;&nbsp;
-
-        <button onClick={doneAll}>
-          Done All
-        </button>
+        <div className="bulk-actions">
+          <button className="btn-upper-all" onClick={upperCaseAll}>
+            Upper Case All
+          </button>
+          <button className="btn-done-all" onClick={doneAll}>
+            Done All
+          </button>
+        </div>
       </div>
     </>
   );
